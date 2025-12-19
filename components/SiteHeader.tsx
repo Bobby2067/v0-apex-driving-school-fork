@@ -1,5 +1,10 @@
 "use client"
 
+// Modified header component for the new fork.  The logo uses a more descriptive
+// alt attribute, responsive sizing and a slightly larger display height to
+// emphasise the brand.  See original at components/SiteHeader.tsx in the
+// upstream repository for reference.
+
 import Link from "next/link"
 import Image from "next/image"
 import { useState, useEffect } from "react"
@@ -40,12 +45,20 @@ export function SiteHeader() {
         <div className="flex h-36 items-center justify-between">
           <div className="flex items-center">
             <Link href="/" className="flex items-center">
+              {/*
+                Use a responsive sizes attribute so that the browser can
+                select an appropriately sized source.  The intrinsic width
+                is reduced from 900px to 540px and the displayed height is
+                increased slightly from h-30 to h-32 to give the logo more
+                presence without bloating the header.
+              */}
               <Image
                 src="/images/apex-logo.png"
-                alt="Apex Driving School"
-                width={900}
-                height={270}
-                className="h-30 w-auto"
+                alt="Apex Driving School logo"
+                width={540}
+                height={160}
+                sizes="(max-width: 640px) 180px, 240px"
+                className="h-32 w-auto"
                 priority
               />
             </Link>
